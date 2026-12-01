@@ -194,6 +194,8 @@ abstract identity M49GeographicalIdentity
     is geography:GeographicalIdentity
     requires authority UN.M49 {
         urn: "klab.authority.un",
+        repository: "https://github.com/integratedmodelling/klab.configuration.v1",
+        credentialSet: "GITHUB.KLAB.MODELERS",
         catalog: "M49",
         language: "en",
         semanticBoundaries: {

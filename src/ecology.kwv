@@ -8,6 +8,8 @@ identity Ecosystem
     authority](https://github.com/integratedmodelling/klab.authority.land/tree/main)." 
     requires authority ECOSYSTEM {
     urn: "klab.authority.land",
+    repository: "https://github.com/integratedmodelling/klab.configuration.v1",
+    credentialSet: "GITHUB.KLAB.MODELERS",
     mode: "ENTRY_ONLY",
     domain: "ECOSYSTEM",
     catalogs: ("get21_ecosystem_pilot", "eunis2021_terrestrial_pilot",

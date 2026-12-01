@@ -14,6 +14,8 @@ ontology life
 abstract identity TaxonomicIdentity
 	requires authority TAXA {
         urn: "klab.authority.taxa",
+        repository: "https://github.com/integratedmodelling/klab.configuration.v1",
+        credentialSet: "GITHUB.KLAB.MODELERS",
         datasetKey: 312578
 		codelists: {
         	species: "taxonomy.species",

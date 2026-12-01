@@ -16,10 +16,18 @@ identity LandCover
     applies to earth:Location
 	requires authority LAND {
         urn: "klab.authority.land",
+        repository: "https://github.com/integratedmodelling/klab.configuration.v1",
+        credentialSet: "GITHUB.KLAB.MODELERS",
         mode: "ENTRY_ONLY",
         domain: "LULC",
-        catalogs: ("corine_entry_hierarchy_example"),
-        codelists: { corine_entry_hierarchy_example: "land.corine" }
+        catalogs: ("corine_entry_hierarchy_example", "corine_2018_rules_v1",
+            "igbp_modis61_rules_v1", "worldcover_2021_rules_v1"),
+        codelists: {
+            corine_entry_hierarchy_example: "land.corine",
+            corine_2018_rules_v1: "land.corine.rules",
+            igbp_modis61_rules_v1: "land.modis.rules",
+            worldcover_2021_rules_v1: "land.worldcover.rules"
+        }
     };
 
 /**

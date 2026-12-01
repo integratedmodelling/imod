@@ -22,6 +22,8 @@ abstract identity CropType
     "Crop types are articulated according to the Indicative Crop Classification from FAO"
     requires authority UN.ICC {
         urn: "klab.authority.un",
+        repository: "https://github.com/integratedmodelling/klab.configuration.v1",
+        credentialSet: "GITHUB.KLAB.MODELERS",
         catalog: "ICC"
     }
 ;

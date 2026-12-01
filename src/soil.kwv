@@ -143,6 +143,8 @@ identity SoilType
      details."
     requires authority WRB {
     urn: "klab.authority.wrb.authority",
+    repository: "https://github.com/integratedmodelling/klab.configuration.v1",
+    credentialSet: "GITHUB.KLAB.MODELERS",
     edition: "2022-2024",
     codelists: {
         groups: "soil.groups"
