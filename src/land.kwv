@@ -671,6 +671,10 @@ identity LandCover
         mode: "RULES",
         coverageComparison: "COMPLETE",
         domain: "LULC",
+        harmonizedComparison: (
+            "persistent-land-snow-ice",
+            "persistent-inland-open-water"
+        ),
         catalogs: (
             "corine_2018_rules_v1",
             "igbp_modis61_rules_v1",
