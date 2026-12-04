@@ -6,10 +6,10 @@
  * related perspectives on the same land without equating their meanings.
  */
 ontology land
-	"Descriptive identities for land cover within its physical, living and social context."
-	version 1.0
-	using imod, society, earth, life
-	in domain imod:Land;
+    "Descriptive identities for land cover within its physical, living and social context."
+    version 1.0
+    using imod, society, earth, life
+    in domain imod:Land;
 
 
 thing CoverPatch "The one spatial footprint on which the cover rule is tested."
@@ -24,62 +24,62 @@ abstract configuration HorizontalArrangement
         (ArealCoverage
             "Each argument occurs somewhere on the classified footprint. Multiple materials can overlap in projection. Argument positions are stable and carry no ranking."
             has children
-                (ContinuousCoverage
-                    "One material forms a connected cover matrix at the mapping grain. Minor holes are admissible. Density is measured separately."
-                    metadata { "land:unaryArgumentContract": "urn:land:arguments:areal-material:1" }
-                ),
-                (DiscontinuousCoverage
-                    "One material occurs in separated patches with intervening ground of another cover. Spacing and density are unspecified."
-                    metadata { "land:unaryArgumentContract": "urn:land:arguments:areal-material:1" }
-                )
+            (ContinuousCoverage
+                "One material forms a connected cover matrix at the mapping grain. Minor holes are admissible. Density is measured separately."
+                metadata { "land:unaryArgumentContract": "urn:land:arguments:areal-material:1" }
+            ),
+            (DiscontinuousCoverage
+                "One material occurs in separated patches with intervening ground of another cover. Spacing and density are unspecified."
+                metadata { "land:unaryArgumentContract": "urn:land:arguments:areal-material:1" }
+            )
             metadata { "land:unaryArgumentContract": "urn:land:arguments:areal-material:1" }
         ),
         DominantCover
-            "The argument is the diagnostic, prevailing cover or upper life-form stratum. For trees the understory may occupy more area. No universal majority threshold is implied.",
+    "The argument is the diagnostic, prevailing cover or upper life-form stratum. For trees the understory may occupy more area. No universal majority threshold is implied.",
         LinearNetwork
-            "A connected network of elongated transport corridors with their associated margins.",
+    "A connected network of elongated transport corridors with their associated margins.",
         (LinearChannel
             "A channel conveys the water argument along its axis. The channel can be engineered or natural."
             has children
-                TidalChannel
-                    "Channel flow and stage at a river mouth respond to the tide."
+            TidalChannel
+            "Channel flow and stage at a river mouth respond to the tide."
         ),
         (ManagedParcels
             "The argument is the land or crop under management within cultivated parcels, including a temporary fallow phase."
             has children
-                PlantedStand
-                    "The argument is the deliberately planted perennial component. Inter-row ground remains part of its parcel. Uniform spacing is optional."
+            PlantedStand
+            "The argument is the deliberately planted perennial component. Inter-row ground remains part of its parcel. Uniform spacing is optional."
         ),
         WithinParcelMixture
-            "All listed agricultural uses occur on the same parcel, side by side or along its boundaries.",
+    "All listed agricultural uses occur on the same parcel, side by side or along its boundaries.",
         ParcelMosaic
-            "Multiple neighbouring parcels or small patches form a mosaic. Arguments identify kinds of components. In the unary form the criteria specify the mixture within that kind.",
+    "Multiple neighbouring parcels or small patches form a mosaic. Arguments identify kinds of components. In the unary form the criteria specify the mixture within that kind.",
         ExcavatedCoverage
-            "The argument is material cut or removed to form a surface working. Flooding can obscure the excavated face.",
+    "The argument is material cut or removed to form a surface working. Flooding can obscure the excavated face.",
         DepositedCoverage
-            "The argument accumulates in a surface deposit.",
+    "The argument accumulates in a surface deposit.",
         ImpoundedBasins
-            "Embankments or partitions contain the water argument in managed basins.",
+    "Embankments or partitions contain the water argument in managed basins.",
         BarrierEnclosedWater
-            "A coastal barrier bounds the water argument and limits exchange with the open sea, which can be intermittent.";
+    "A coastal barrier bounds the water argument and limits exchange with the open sea, which can be intermittent.";
 
 abstract configuration VerticalArrangement
     "Orders components by their position above the same footprint."
     has children
         OverstoreyAbove
-            "The first argument forms an upper layer over the second on the same land. Their projected areas can overlap.";
+    "The first argument forms an upper layer over the second on the same land. Their projected areas can overlap.";
 
 abstract configuration TemporalArrangement
     "Relates cover states through time on one footprint."
     has children
         PersistentCoverage
-            "The cover component persists across successive seasons of its management or ecological regime. Momentary visibility alone is insufficient.",
+    "The cover component persists across successive seasons of its management or ecological regime. Momentary visibility alone is insufficient.",
         ChangingCoverage
-            "The argument is developing, recovering or being lost. The typed criteria give the direction or disturbance.",
+    "The argument is developing, recovering or being lost. The typed criteria give the direction or disturbance.",
         SeasonalAlternation
-            "The two phase states recur in sequence over the management or growing cycle. Duration, equal spacing and causal direction are unspecified.",
+    "The two phase states recur in sequence over the management or growing cycle. Duration, equal spacing and causal direction are unspecified.",
         TidalAlternation
-            "The two substrate states recur with tidal inundation and exposure. The starting phase and duration vary by site.";
+    "The two substrate states recur with tidal inundation and exposure. The starting phase and duration vary by site.";
 
 // Identities of materials, functional groups and land uses
 identity SurfaceComponent
@@ -88,152 +88,152 @@ identity SurfaceComponent
         (ArtificialSurface
             "Land surfaced, stabilized or built upon by people."
             has children
-                ImperviousSurface
-                    "An artificial feature sealing the ground in plan view, including paving and building footprints.",
-                (BuiltStructure
-                    "A building, constructed way, roof or other man-made structure."
-                    has children
-                        TransportInfrastructure
-                            "Ground facilities and structures supporting movement of people or goods."
-                )
+            ImperviousSurface
+            "An artificial feature sealing the ground in plan view, including paving and building footprints.",
+            (BuiltStructure
+                "A building, constructed way, roof or other man-made structure."
+                has children
+                TransportInfrastructure
+                "Ground facilities and structures supporting movement of people or goods."
+            )
         ),
         DiscardedMaterial
-            "Waste or spoil deposited at the surface.",
+    "Waste or spoil deposited at the surface.",
         (EarthMaterial
             "Geological or soil material forming part of a surface."
             has children
-                (ExposedMineral
-                    "Exposed soil, sand or rock."
-                    has children
-                        LooseMineral
-                            "Unconsolidated sand, pebbles or gravel.",
-                        Rock
-                            "Exposed consolidated rock, coarse fragments or scree."
-                ),
-                Peat
-                    "Accumulated partly decomposed organic material."
+            (ExposedMineral
+                "Exposed soil, sand or rock."
+                has children
+                LooseMineral
+                "Unconsolidated sand, pebbles or gravel.",
+                Rock
+                "Exposed consolidated rock, coarse fragments or scree."
+            ),
+            Peat
+            "Accumulated partly decomposed organic material."
         ),
         NaturalCover
-            "Natural or seminatural patches including bare ground and water.",
+    "Natural or seminatural patches including bare ground and water.",
         (Vegetation
             "Live plant or cryptogamic cover."
             has children
-                (NaturalVegetation
-                    "Vegetation of natural or seminatural origin."
-                    // is landcover:NaturalCover
-                ),
-                (WoodyVegetation
-                    "Plants with persistent woody axes."
+            (NaturalVegetation
+                "Vegetation of natural or seminatural origin."
+                // is landcover:NaturalCover
+            ),
+            (WoodyVegetation
+                "Plants with persistent woody axes."
+                has children
+                (Tree
+                    "Tree growth form, including palms when admitted by the legend."
                     has children
-                        (Tree
-                            "Tree growth form, including palms when admitted by the legend."
-                            has children
-                                ForestryTree
-                                    "Tree retained or planted as a forest component for shade, timber or other forest products. Includes oaks and shade palms in agroforestry.",
-                                EvergreenTree
-                                    "Tree retaining a live leaf canopy through the unfavourable season.",
-                                DeciduousTree
-                                    "Tree seasonally shedding its leaf canopy.",
-                                (BroadleavedTree
-                                    "Tree with broad or palmate foliage in these legends."
-                                    has children
-                                        (EvergreenBroadleafTree
-                                            "Evergreen broadleaved or palmate tree."
-                                            // is landcover:EvergreenTree
-                                        ),
-                                        (DeciduousBroadleafTree
-                                            "Deciduous broadleaved tree."
-                                            // is landcover:DeciduousTree
-                                        )
-                                ),
-                                (ConiferTree
-                                    "Tree belonging to the conifer group."
-                                    has children
-                                        (EvergreenNeedleleafTree
-                                            "Evergreen conifer of the needleleaf functional group."
-                                            // is landcover:EvergreenTree
-                                        ),
-                                        (DeciduousNeedleleafTree
-                                            "Deciduous needleleaf conifer, including larches."
-                                            // is landcover:DeciduousTree
-                                        )
-                                )
+                    ForestryTree
+                    "Tree retained or planted as a forest component for shade, timber or other forest products. Includes oaks and shade palms in agroforestry.",
+                    EvergreenTree
+                    "Tree retaining a live leaf canopy through the unfavourable season.",
+                    DeciduousTree
+                    "Tree seasonally shedding its leaf canopy.",
+                    (BroadleavedTree
+                        "Tree with broad or palmate foliage in these legends."
+                        has children
+                        (EvergreenBroadleafTree
+                            "Evergreen broadleaved or palmate tree."
+                            // is landcover:EvergreenTree
                         ),
-                        (Shrub
-                            "Woody perennial of shrub growth form."
-                            has children
-                                (NaturalShrub
-                                    "Naturally occurring shrub, typically with several persistent stems."
-                                    // inherits landcover:NaturalVegetation
-                                ),
-                                DwarfShrub
-                                    "Low woody shrub or subshrub.",
-                                SclerophyllousShrub
-                                    "Hard-leaved woody shrub of sclerophyllous scrub."
+                        (DeciduousBroadleafTree
+                            "Deciduous broadleaved tree."
+                            // is landcover:DeciduousTree
                         )
-                ),
-                (Herb
-                    "Plant without persistent above-ground woody stems."
-                    has children
-                        AnnualHerb
-                            "Herb completing its life cycle within a growing year.",
-                        (NaturalHerb
-                            "Natural or seminatural herbaceous vegetation."
-                            // is landcover:NaturalVegetation
-                            has children
-                                WetlandHerb
-                                    "Hydrophilic herbaceous growth form."
+                    ),
+                    (ConiferTree
+                        "Tree belonging to the conifer group."
+                        has children
+                        (EvergreenNeedleleafTree
+                            "Evergreen conifer of the needleleaf functional group."
+                            // is landcover:EvergreenTree
                         ),
-                        Graminoid
-                            "Grass or grass-like herb."
+                        (DeciduousNeedleleafTree
+                            "Deciduous needleleaf conifer, including larches."
+                            // is landcover:DeciduousTree
+                        )
+                    )
                 ),
-                SaltTolerantVegetation
-                    "Functional group tolerant of saline growing conditions.",
-                Cryptogam
-                    "Non-flowering cryptogamic cover, including bryophytes and lichens as mapping functional groups."
+                (Shrub
+                    "Woody perennial of shrub growth form."
+                    has children
+                    (NaturalShrub
+                        "Naturally occurring shrub, typically with several persistent stems."
+                        // inherits landcover:NaturalVegetation
+                    ),
+                    DwarfShrub
+                    "Low woody shrub or subshrub.",
+                    SclerophyllousShrub
+                    "Hard-leaved woody shrub of sclerophyllous scrub."
+                )
+            ),
+            (Herb
+                "Plant without persistent above-ground woody stems."
+                has children
+                AnnualHerb
+                "Herb completing its life cycle within a growing year.",
+                (NaturalHerb
+                    "Natural or seminatural herbaceous vegetation."
+                    // is landcover:NaturalVegetation
+                    has children
+                    WetlandHerb
+                    "Hydrophilic herbaceous growth form."
+                ),
+                Graminoid
+                "Grass or grass-like herb."
+            ),
+            SaltTolerantVegetation
+            "Functional group tolerant of saline growing conditions.",
+            Cryptogam
+            "Non-flowering cryptogamic cover, including bryophytes and lichens as mapping functional groups."
         ),
         (AgriculturalLand
             "Ground under agricultural management, including crops and pasture."
             has children
-                (Cropland
-                    "Land used for cultivated crops."
+            (Cropland
+                "Land used for cultivated crops."
+                has children
+                ArableLand
+                "Land in a rotation of non-permanent crops, including rotation fallow.",
+                AnnualCrop
+                "Herbaceous crop grown in an annual cultivation cycle.",
+                (PerennialCrop
+                    "Cultivated perennial plant occupation."
                     has children
-                        ArableLand
-                            "Land in a rotation of non-permanent crops, including rotation fallow.",
-                        AnnualCrop
-                            "Herbaceous crop grown in an annual cultivation cycle.",
-                        (PerennialCrop
-                            "Cultivated perennial plant occupation."
-                            has children
-                                Grapevine
-                                    "Cultivated grape-bearing vine.",
-                                FruitCrop
-                                    "Fruit, berry or nut orchard crop, with vines and olives assigned separate groups here.",
-                                CultivatedOlive
-                                    "Cultivated olive tree."
-                        )
+                    Grapevine
+                    "Cultivated grape-bearing vine.",
+                    FruitCrop
+                    "Fruit, berry or nut orchard crop, with vines and olives assigned separate groups here.",
+                    CultivatedOlive
+                    "Cultivated olive tree."
                 )
+            )
         ),
         (SurfaceWater
             "Surface water of a water body or an inundated patch."
             has children
-                FlowingWater
-                    "Water conveyed by a channel.",
-                StandingWater
-                    "Lentic water in a basin or impoundment.",
-                (SalineWater
-                    "Brackish to salt water."
-                    has children
-                        MarineWater
-                            "Water of a sea or ocean."
-                )
+            FlowingWater
+            "Water conveyed by a channel.",
+            StandingWater
+            "Lentic water in a basin or impoundment.",
+            (SalineWater
+                "Brackish to salt water."
+                has children
+                MarineWater
+                "Water of a sea or ocean."
+            )
         ),
         InundatedGround
-            "Ground with water over its surface during a phase.",
+    "Ground with water over its surface during a phase.",
         ExposedGround
-            "Ground exposed to air during a phase.",
+    "Ground exposed to air during a phase.",
         SnowOrIce
-            "Snow or glacier ice, separately or together.";
+    "Snow or glacier ice, separately or together.";
 
 // Required or excluded patch characteristics
 // TODO reattribute to their proper namespaces or authorities as needed
@@ -249,55 +249,39 @@ attribute ResidentialFabric
 attribute IndustrialUse
     "Industrial production, processing or storage is a primary use."
     applies to land:CoverPatch
-    ;
+;
 
-attribute CommercialUse
-    "Trade or commercial services are a primary use."
-    applies to land:CoverPatch;
-
-attribute PublicServiceUse
-    "Public institutions or service facilities occupy the site."
-    applies to land:CoverPatch;
-
-attribute RoadTransport
-    "Site serves road traffic."
-    applies to land:CoverPatch;
-
-attribute RailTransport
-    "Site serves rail traffic."
-    applies to land:CoverPatch;
-
-attribute WaterTransport
-    "Site serves vessels or port operations."
-    applies to land:CoverPatch;
-
-attribute AirTransport
-    "Site contains recognizable facilities for airborne transport."
-    applies to land:CoverPatch;
-
-deniable attribute MineralExtraction
-    "Site is used for surface mineral extraction or retains the diagnostic working."
-    applies to land:CoverPatch;
-
-deniable attribute WasteDisposal
-    "Land is occupied by a waste or spoil disposal facility."
-    applies to land:CoverPatch;
-
-attribute UnderConstruction
-    "Conversion by active construction or earthworks is in progress."
-    applies to land:CoverPatch;
-
-deniable attribute UrbanGreenSpace
-    "Vegetated amenity or ornamental open space embedded in or partly enclosed by settlement."
-    applies to land:CoverPatch;
-
-attribute SportUse
-    "Site is arranged for sport."
-    applies to land:CoverPatch;
-
-attribute LeisureUse
-    "Site is arranged for recreation or leisure."
-    applies to land:CoverPatch;
+abstract deniable attribute Destination
+    "The primary use of a patch of land that is managed by humans"
+    applies to land:CoverPatch
+    has children
+        CommercialUse
+            "Trade or commercial services are a primary use.",
+        PublicServiceUse
+            "Public institutions or service facilities occupy the site.",
+        (Transportation
+            "Site is used for transportation"
+            has children
+                RoadTransport
+                    "Site serves road traffic.",
+                RailTransport
+                    "Site serves rail traffic.",
+                WaterTransport
+                    "Site serves vessels or port operations.",
+                AirTransport
+                    "Site contains recognizable facilities for airborne transport."),
+        MineralExtraction
+            "Site is used for surface mineral extraction or retains the diagnostic working.",
+        WasteDisposal
+            "Land is occupied by a waste or spoil disposal facility.",
+        UnderConstruction
+            "Conversion by active construction or earthworks is in progress.",
+        UrbanGreenSpace
+            "Vegetated amenity or ornamental open space embedded in or partly enclosed by settlement.",
+        SportUse
+            "Site is arranged for sport.",
+        LeisureUse
+            "Site is arranged for recreation or leisure.";
 
 attribute RainfedCultivation
     "Rainfall is the principal water supply to arable crops, allowing occasional supplemental watering."
@@ -688,10 +672,10 @@ duration FrozenWaterDuration
     describes land:CoverPatch
     metadata { "odo:unit": "s" };
 
-identity LandCover 
-	"An identity used to classify the physical cover of a land surface."
+identity LandCover
+    "An identity used to classify the physical cover of a land surface."
     applies to earth:Location
-	requires authority LAND {
+    requires authority LAND {
         urn: "klab.authority.land",
         repository: "https://github.com/integratedmodelling/klab.configuration.v1",
         credentialSet: "GITHUB.KLAB.MODELERS",
@@ -699,7 +683,7 @@ identity LandCover
         domain: "LULC",
         catalogs: (
             "corine_2018_rules_v1",
-            "igbp_modis61_rules_v1", 
+            "igbp_modis61_rules_v1",
             "worldcover_2021_rules_v1"
         ),
         codelists: {
@@ -732,4 +716,4 @@ identity LandCover
 event CoverChangeEpisode
     "A bounded occurrence in which physical cover changes on an identified land surface unit."
     // is changed land:LandCover
-    ;
+;
