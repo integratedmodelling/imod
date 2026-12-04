@@ -238,38 +238,34 @@ identity SurfaceComponent
 // Required or excluded patch characteristics
 // TODO reattribute to their proper namespaces or authorities as needed
 
-attribute FineGrainedCultivation
-    "Individual cultivated plots are small relative to the footprint of the agricultural mosaic."
-    applies to land:CoverPatch;
-
-attribute ResidentialFabric
-    "Settlement occupied chiefly by dwellings, with services and their associated grounds."
-    applies to land:CoverPatch;
-
-attribute IndustrialUse
-    "Industrial production, processing or storage is a primary use."
-    applies to land:CoverPatch
-;
-
 abstract deniable attribute Destination
     "The primary use of a patch of land that is managed by humans"
     applies to land:CoverPatch
     has children
-        CommercialUse
-            "Trade or commercial services are a primary use.",
-        PublicServiceUse
-            "Public institutions or service facilities occupy the site.",
+        (ServiceUse 
+            "The land is built up for tertiary services"
+            has children 
+                CommercialUse
+                    "Trade or commercial services are a primary use.",
+                PublicServiceUse
+                    "Public institutions or service facilities occupy the site.",
+                ResidentialFabric
+                    "Settlement occupied chiefly by dwellings, with services and their 
+                    associated grounds.",
+                IndustrialUse
+                    "Industrial production, processing or storage is a primary use."
+        ),
         (Transportation
             "Site is used for transportation"
             has children
-                RoadTransport
-                    "Site serves road traffic.",
-                RailTransport
-                    "Site serves rail traffic.",
-                WaterTransport
-                    "Site serves vessels or port operations.",
-                AirTransport
-                    "Site contains recognizable facilities for airborne transport."),
+            RoadTransport
+            "Site serves road traffic.",
+            RailTransport
+            "Site serves rail traffic.",
+            WaterTransport
+            "Site serves vessels or port operations.",
+            AirTransport
+            "Site contains recognizable facilities for airborne transport."),
         MineralExtraction
             "Site is used for surface mineral extraction or retains the diagnostic working.",
         WasteDisposal
@@ -281,50 +277,39 @@ abstract deniable attribute Destination
         SportUse
             "Site is arranged for sport.",
         LeisureUse
-            "Site is arranged for recreation or leisure.";
-
-attribute RainfedCultivation
-    "Rainfall is the principal water supply to arable crops, allowing occasional supplemental watering."
-    applies to land:CoverPatch;
-
-attribute RegularIrrigation
-    "Arable production uses regular artificial water supply."
-    applies to land:CoverPatch;
-
-attribute FixedIrrigationWorks
-    "Permanent irrigation infrastructure serves the parcel."
-    applies to land:CoverPatch;
-
-attribute PaddyRiceCultivation
-    "Managed for flooded rice production across the rotation."
-    applies to land:CoverPatch;
-
-attribute FruitProduction
-    "Woody crops are maintained to harvest fruit, berries or nuts."
-    applies to land:CoverPatch;
-
-attribute GrazingUse
-    "Ground is used by grazing livestock."
-    applies to land:CoverPatch;
-
-attribute ForageMowing
-    "The sward is cut for hay, silage or other forage."
-    applies to land:CoverPatch;
+            "Site is arranged for recreation or leisure.",
+        (AgriculturalUse
+            "Site is used for agricultural production, either directly or to support it"
+            has children
+                RainfedCultivation
+                    "Rainfall is the principal water supply to arable crops, allowing occasional 
+                    supplemental watering.",
+                FineGrainedCultivation
+                    "Individual cultivated plots are small relative to the footprint of 
+                    the agricultural mosaic.",
+                RegularIrrigation
+                    "Arable production uses regular artificial water supply.",
+                FixedIrrigationWorks
+                    "Permanent irrigation infrastructure serves the parcel.",
+                PaddyRiceCultivation
+                    "Managed for flooded rice production across the rotation.",
+                FruitProduction
+                    "Woody crops are maintained to harvest fruit, berries or nuts.",
+                GrazingUse
+                    "Ground is used by grazing livestock.",
+                ForageMowing
+                    "The sward is cut for hay, silage or other forage.",
+                ArableCultivation
+                    "Ground is managed for arable production.",
+                AgroforestryManagement
+                    "The tree layer and the cultivated or grazed understory are deliberately 
+                    managed together.",
+                Plantation
+                    "Trees were deliberately established as a stand."
+        );
 
 attribute StrongHumanDisturbance
     "Recurrent human disturbance maintains a grass-dominated sward."
-    applies to land:CoverPatch;
-
-attribute ArableCultivation
-    "Ground is managed for arable production."
-    applies to land:CoverPatch;
-
-attribute AgroforestryManagement
-    "The tree layer and the cultivated or grazed understory are deliberately managed together."
-    applies to land:CoverPatch;
-
-attribute Plantation
-    "Trees were deliberately established as a stand."
     applies to land:CoverPatch;
 
 attribute LowHumanInfluence
