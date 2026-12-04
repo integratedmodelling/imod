@@ -8,7 +8,7 @@
 ontology land
     "Descriptive identities for land cover within its physical, living and social context."
     version 1.0
-    using imod, society, earth, life
+    using imod, society, earth, life, agriculture
     in domain imod:Land;
 
 
@@ -114,7 +114,7 @@ identity SurfaceComponent
             "Accumulated partly decomposed organic material."
         ),
         NaturalCover
-    "Natural or seminatural patches including bare ground and water.",
+            "Natural or seminatural patches including bare ground and water.",
         (Vegetation
             "Live plant or cryptogamic cover."
             has children
@@ -437,20 +437,20 @@ length MappedCorridorWidth
 
 quantity VineParcelFraction
     "Share of patch area occupied by vineyard parcels, including inter-row space."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
+    is imod:Proportion 
+        of UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/3-03] imod:Area 
+        of land:CoverPatch;
 
 quantity FruitParcelFraction
     "Share of patch area occupied by fruit, berry or nut plantation parcels."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
+    is imod:Proportion 
+        of UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/3] imod:Area 
+        of land:CoverPatch;
 
 quantity OliveParcelFraction
     "Share of patch area occupied by olive cultivation parcels."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
+    is imod:Proportion 
+        of  UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/4-04-02] imod:Area of land:CoverPatch
     metadata { "odo:unit": "1" };
 
 quantity AnnualCropFraction
