@@ -4,6 +4,11 @@
  * LandCover identifies cover distinctions within a descriptive perspective
  * concerning Earth, Society and Life. Physical cover and its social uses provide
  * related perspectives on the same land without equating their meanings.
+ *
+ * A rule compares arrangements and component identities on one CoverPatch.
+ * Destination, management, origin, setting and change can qualify that patch
+ * independently. A parent says what every child necessarily satisfies; it
+ * does not supply a missing observation or a threshold for a catalogue.
  */
 ontology land
     "Descriptive identities for land cover within its physical, living and social context."
@@ -41,8 +46,11 @@ abstract configuration HorizontalArrangement
         (LinearChannel
             "A channel conveys the water argument along its axis. The channel can be engineered or natural."
             has children
-            TidalChannel
-            "Channel flow and stage at a river mouth respond to the tide."
+                (TidalChannel
+                    "A channel that conveys its water argument and whose flow or stage responds to the tide."
+                    metadata { "land:unaryArgumentContract": "urn:land:arguments:channel-water:1" }
+                )
+            metadata { "land:unaryArgumentContract": "urn:land:arguments:channel-water:1" }
         ),
         (ManagedParcels
             "The argument is the land or crop under management within cultivated parcels, including a temporary fallow phase."
@@ -114,13 +122,13 @@ identity SurfaceComponent
             "Accumulated partly decomposed organic material."
         ),
         NaturalCover
-            "Natural or seminatural patches including bare ground and water.",
+            "A natural or seminatural surface component, for example vegetation, naturally exposed substrate or water of natural origin. This does not classify the use or condition of the entire patch.",
         (Vegetation
             "Live plant or cryptogamic cover."
             has children
             (NaturalVegetation
                 "Vegetation of natural or seminatural origin."
-                // is landcover:NaturalCover
+                is land:NaturalCover
             ),
             (WoodyVegetation
                 "Plants with persistent woody axes."
@@ -139,11 +147,11 @@ identity SurfaceComponent
                         has children
                         (EvergreenBroadleafTree
                             "Evergreen broadleaved or palmate tree."
-                            // is landcover:EvergreenTree
+                            is land:EvergreenTree
                         ),
                         (DeciduousBroadleafTree
                             "Deciduous broadleaved tree."
-                            // is landcover:DeciduousTree
+                            is land:DeciduousTree
                         )
                     ),
                     (ConiferTree
@@ -151,11 +159,11 @@ identity SurfaceComponent
                         has children
                         (EvergreenNeedleleafTree
                             "Evergreen conifer of the needleleaf functional group."
-                            // is landcover:EvergreenTree
+                            is land:EvergreenTree
                         ),
                         (DeciduousNeedleleafTree
                             "Deciduous needleleaf conifer, including larches."
-                            // is landcover:DeciduousTree
+                            is land:DeciduousTree
                         )
                     )
                 ),
@@ -163,8 +171,8 @@ identity SurfaceComponent
                     "Woody perennial of shrub growth form."
                     has children
                     (NaturalShrub
-                        "Naturally occurring shrub, typically with several persistent stems."
-                        // inherits landcover:NaturalVegetation
+                        "Shrub cover of natural or seminatural origin. Several persistent stems are typical, not defining."
+                        // Review the source rule before asserting a broader origin class.
                     ),
                     DwarfShrub
                     "Low woody shrub or subshrub.",
@@ -179,11 +187,10 @@ identity SurfaceComponent
                 "Herb completing its life cycle within a growing year.",
                 (NaturalHerb
                     "Natural or seminatural herbaceous vegetation."
-                    // is landcover:NaturalVegetation
-                    has children
-                    WetlandHerb
-                    "Hydrophilic herbaceous growth form."
+                    // Review the source rule before asserting a broader origin class.
                 ),
+                WetlandHerb
+                "Herbaceous growth form associated with wet settings. That association does not establish a natural or seminatural origin.",
                 Graminoid
                 "Grass or grass-like herb."
             ),
@@ -235,85 +242,123 @@ identity SurfaceComponent
         SnowOrIce
     "Snow or glacier ice, separately or together.";
 
-// Required or excluded patch characteristics
-// TODO reattribute to their proper namespaces or authorities as needed
-
+/**
+ * ## Independent patch qualifications
+ *
+ * Destination concerns the use served by the site. Management and
+ * establishment describe how it is operated or came about. Setting and water
+ * regime describe where it lies and how it behaves. These findings can coexist
+ * on one patch and need not be exhaustive or mutually exclusive.
+ */
 abstract deniable attribute Destination
-    "The primary use of a patch of land that is managed by humans"
+    "A use served by a managed patch during the reference period."
     applies to land:CoverPatch
     has children
-        (ServiceUse 
-            "The land is built up for tertiary services"
-            has children 
+        (ServiceUse
+            "A managed site serves commercial, institutional or other service activities."
+            has children
                 CommercialUse
                     "Trade or commercial services are a primary use.",
                 PublicServiceUse
-                    "Public institutions or service facilities occupy the site.",
-                ResidentialFabric
-                    "Settlement occupied chiefly by dwellings, with services and their 
-                    associated grounds.",
-                IndustrialUse
-                    "Industrial production, processing or storage is a primary use."
+                    "Public institutions or service facilities occupy the site."
         ),
+        ResidentialFabric
+            "Settlement occupied chiefly by dwellings, with services and their associated grounds.",
+        IndustrialUse
+            "Industrial production, processing or storage is a primary use.",
         (Transportation
-            "Site is used for transportation"
+            "The site serves movement of people or goods."
             has children
-            RoadTransport
-            "Site serves road traffic.",
-            RailTransport
-            "Site serves rail traffic.",
-            WaterTransport
-            "Site serves vessels or port operations.",
-            AirTransport
-            "Site contains recognizable facilities for airborne transport."),
-        MineralExtraction
-            "Site is used for surface mineral extraction or retains the diagnostic working.",
-        WasteDisposal
-            "Land is occupied by a waste or spoil disposal facility.",
-        UnderConstruction
-            "Conversion by active construction or earthworks is in progress.",
-        UrbanGreenSpace
-            "Vegetated amenity or ornamental open space embedded in or partly enclosed by settlement.",
-        SportUse
-            "Site is arranged for sport.",
-        LeisureUse
-            "Site is arranged for recreation or leisure.",
+                RoadTransport "The site serves road traffic.",
+                RailTransport "The site serves rail traffic.",
+                WaterTransport "The site serves vessels or port operations.",
+                AirTransport "The site serves airborne transport."
+        ),
+        (RecreationAndSportUse
+            "The site is arranged for recreation, sport or both."
+            has children
+                SportUse "The site is arranged for sport.",
+                LeisureUse "The site is arranged for recreation or leisure."
+        ),
         (AgriculturalUse
-            "Site is used for agricultural production, either directly or to support it"
+            "The site serves agricultural production, either directly or in support."
             has children
-                RainfedCultivation
-                    "Rainfall is the principal water supply to arable crops, allowing occasional 
-                    supplemental watering.",
-                FineGrainedCultivation
-                    "Individual cultivated plots are small relative to the footprint of 
-                    the agricultural mosaic.",
-                RegularIrrigation
-                    "Arable production uses regular artificial water supply.",
-                FixedIrrigationWorks
-                    "Permanent irrigation infrastructure serves the parcel.",
-                PaddyRiceCultivation
-                    "Managed for flooded rice production across the rotation.",
+                (ArableCultivation
+                    "The site is managed for arable production."
+                    has children
+                        PaddyRiceCultivation "The site is managed for flooded rice production across the rotation."
+                ),
                 FruitProduction
                     "Woody crops are maintained to harvest fruit, berries or nuts.",
                 GrazingUse
-                    "Ground is used by grazing livestock.",
-                ForageMowing
-                    "The sward is cut for hay, silage or other forage.",
-                ArableCultivation
-                    "Ground is managed for arable production.",
-                AgroforestryManagement
-                    "The tree layer and the cultivated or grazed understory are deliberately 
-                    managed together.",
-                Plantation
-                    "Trees were deliberately established as a stand."
+                    "The ground serves livestock production through grazing. Grazing solely to maintain habitat does not establish this destination."
         );
 
-attribute StrongHumanDisturbance
-    "Recurrent human disturbance maintains a grass-dominated sward."
+abstract attribute PatchManagementPractice
+    "A way in which a patch is deliberately established or managed. It need not define the destination of the patch."
+    applies to land:CoverPatch
+    has children
+        (CultivationWaterRegime
+            "The characteristic source or delivery regime of water for cultivation."
+            has children
+                RainfedCultivation
+                    "Rainfall is the principal water supply to arable crops, allowing occasional supplemental watering.",
+                RegularIrrigation
+                    "Arable production uses regular artificial water supply."
+        ),
+        ForageMowing "The sward is cut for hay, silage or other forage.",
+        AgroforestryManagement "The tree layer and the cultivated or grazed understory are deliberately managed together.",
+        Plantation "Trees were deliberately established as a stand.";
+
+deniable attribute GreenhouseCultivation
+    "The crop is cultivated under greenhouse cover."
+    is land:PatchManagementPractice
     applies to land:CoverPatch;
 
-attribute LowHumanInfluence
-    "Management leaves the characteristic natural herb assemblage substantially intact."
+abstract attribute FacilityOrWorkingCharacter
+    "The patch shows a diagnostic facility, managed layout or surface working. It need not be operating now."
+    applies to land:CoverPatch
+    has children
+        (MineralExtraction
+            "The patch contains an active surface extraction site or its retained diagnostic working."
+            deniable
+        ),
+        (WasteDisposal
+            "The patch is occupied by a waste or spoil disposal facility."
+            deniable
+        ),
+        SaltEvaporationUse
+            "Pans serve or retain the layout of evaporative salt production.",
+        FixedIrrigationWorks
+            "Permanent irrigation infrastructure serves the patch. Its presence does not establish that it is currently used.";
+
+attribute FineGrainedCultivation
+    "Individual cultivated plots are small relative to the footprint of the agricultural mosaic."
+    applies to land:CoverPatch;
+
+deniable attribute UrbanGreenSpace
+    "Vegetated amenity or ornamental open space embedded in or partly enclosed by settlement."
+    applies to land:CoverPatch;
+
+abstract attribute HumanInfluence
+    "Character of human influence on the current cover. An unknown management history does not establish low influence."
+    applies to land:CoverPatch
+    has children
+        StrongHumanDisturbance
+            "Recurrent human disturbance maintains a grass-dominated sward.",
+        LowHumanInfluence
+            "Management leaves the characteristic natural herb assemblage substantially intact.";
+
+abstract attribute CoverTrajectory
+    "The observed direction of a change in cover, including changes driven by construction or vegetation dynamics."
+    applies to land:CoverPatch
+    has children
+        UnderConstruction "Conversion by active construction or earthworks is in progress.",
+        WoodlandRecovery "Tree or shrub cover is regenerating or colonizing towards woodland.",
+        WoodlandDegradation "Woodland is losing tree structure and transitioning to a more open woody state.";
+
+attribute VisibleBurnScar
+    "Fresh fire effects are distinguishable on previously vegetated ground. A scar does not establish fire cause or recovery."
     applies to land:CoverPatch;
 
 attribute LowProductivity
@@ -321,112 +366,212 @@ attribute LowProductivity
     applies to land:CoverPatch;
 
 attribute ClimaxScrub
-    "Shrub formation is a mature persistent vegetation state in its setting."
-    applies to land:CoverPatch;
-
-attribute WoodlandRecovery
-    "Tree or shrub cover is regenerating or colonizing towards woodland."
-    applies to land:CoverPatch;
-
-attribute WoodlandDegradation
-    "Woodland is losing tree structure and transitioning to a more open woody state."
-    applies to land:CoverPatch;
-
-attribute NaturalSedimentLandform
-    "Loose sediment forms a natural beach, dune, flat or torrential channel bed."
-    applies to land:CoverPatch;
-
-attribute NaturallyExposedGround
-    "Uncovered portions are natural bare ground."
-    applies to land:CoverPatch;
-
-attribute VisibleBurnScar
-    "Fresh fire effects are distinguishable on the previously vegetated ground."
+    "Shrub formation is a mature, persistent vegetation state in its setting."
     applies to land:CoverPatch;
 
 attribute Perennial
     "Snow or ice persists through the local annual melt minimum."
     applies to land:CoverPatch;
 
-attribute InlandSetting
-    "Patch occupies an inland setting."
-    applies to land:CoverPatch;
+abstract attribute SubstrateOrigin
+    "Evidence about how the substrate or exposed landform originated. It does not characterize present land use."
+    applies to land:CoverPatch
+    has children
+        NaturalSedimentLandform "Loose sediment forms a natural beach, dune, flat or torrential channel bed.",
+        NaturallyExposedGround "Uncovered portions are natural bare ground.",
+        MireOrigin "The substrate formed through in-place organic accumulation in a mire.";
+
+abstract attribute LandscapeSetting
+    "The patch's position or surroundings in the landscape, independent of its cover and use."
+    applies to land:CoverPatch
+    has children
+        InlandSetting "The patch occupies an inland setting.",
+        (CoastalSetting
+            "The patch lies in the coastal zone."
+            has children
+                RiverMouth "The site lies at a river outlet to coastal waters.",
+                ShelteredTropicalCoast "The patch lies on a sheltered tropical shore, island margin or estuary."
+        );
+
+abstract attribute TidalPosition
+    "The patch is located relative to local tidal reference levels."
+    applies to land:CoverPatch
+    has children
+        IntertidalFlat "A relatively level unvegetated shore surface lies between local low and high water marks.",
+        SeawardOfLowWater "The site is seaward of the local low-water limit.";
+
+abstract attribute InundationSusceptibility
+    "The potential for water to inundate the patch, without claiming that inundation has been observed."
+    applies to land:CoverPatch
+    has children
+        FloodProne "The ground is liable to recurrent inundation.",
+        SeaFloodProne "Marine water can inundate the ground.";
+
+abstract attribute SurfaceWaterRegime
+    "The characteristic occurrence of surface inundation or standing water over the reference period."
+    applies to land:CoverPatch
+    has children
+        RegularlyFlooded "The ground floods recurrently across its normal hydrological cycle.",
+        WaterPresentMostOfYear "Standing surface water is characteristic through most of a typical year.",
+        PermanentlyInundated "Inundation persists through the annual cycle.";
 
 attribute Waterlogged
-    "Soil remains substantially saturated across the annual cycle."
+    "The soil remains substantially saturated across the annual cycle. Surface inundation is a separate finding."
     applies to land:CoverPatch;
 
-attribute FloodProne
-    "Ground is liable to recurrent inundation."
-    applies to land:CoverPatch;
+abstract attribute DiagnosticBioticCover
+    "A biotic component is characteristic of the patch's cover. Its importance does not assert a fractional threshold."
+    applies to land:CoverPatch
+    has children
+        MossCover "Moss forms a diagnostic part of the surface cover.",
+        LichenCover "Lichen forms a diagnostic part of the surface cover.";
 
-attribute MireOrigin
-    "The substrate formed through in-place organic accumulation in a mire."
-    applies to land:CoverPatch;
-
-attribute CoastalSetting
-    "Patch occupies the coastal zone."
-    applies to land:CoverPatch;
-
-attribute SeaFloodProne
-    "Marine water can inundate the ground."
-    applies to land:CoverPatch;
-
-attribute SaltEvaporationUse
-    "Pans serve or retain the layout of evaporative salt production."
-    applies to land:CoverPatch;
-
-attribute IntertidalFlat
-    "A relatively level unvegetated shore surface lies between local low and high water marks."
-    applies to land:CoverPatch;
-
-attribute WaterPresentMostOfYear
-    "Standing surface water is characteristic through most of a typical year."
-    applies to land:CoverPatch;
-
-attribute RiverMouth
-    "Site lies at a river outlet to coastal waters."
-    applies to land:CoverPatch;
-
-attribute SeawardOfLowWater
-    "Site is seaward of the local low-water limit."
-    applies to land:CoverPatch;
-
-attribute PermanentlyInundated
-    "Inundation persists through the annual cycle."
-    applies to land:CoverPatch;
-
-attribute MangroveStand
+deniable attribute MangroveStand
     "The patch supports a salt-tolerant mangrove community."
-    deniable applies to land:CoverPatch;
-
-deniable attribute GreenhouseCultivation
-    "The crop is cultivated under greenhouse cover."
-    applies to land:CoverPatch;
-
-attribute RegularlyFlooded
-    "Ground floods recurrently across its normal hydrological cycle."
-    applies to land:CoverPatch;
-
-attribute ShelteredTropicalCoast
-    "Patch lies on a sheltered tropical shore, island margin or estuary."
-    applies to land:CoverPatch;
-
-attribute MossCover
-    "Moss forms a diagnostic part of the surface cover."
-    applies to land:CoverPatch;
-
-attribute LichenCover
-    "Lichen forms a diagnostic part of the surface cover."
+    is land:DiagnosticBioticCover
     applies to land:CoverPatch;
 
 // Numeric observables on the classified patch
-// TODO specify proportions of what; remove units; describes is redundant
+// Group quantities by their denominator. These families support discovery and
+// validation, not comparison of numeric bounds across different numerators.
+// The two families supply the shared describes grounding to their children.
+// Units remain explicit because LAND validates the bound observables against them.
 
-quantity ImperviousFraction
-    "Area sealed by artificial surfaces, including ground obscured by crowns, divided by patch area."
+abstract quantity PatchAreaFraction
+    "A projected, occupied or otherwise delineated area divided by the area of the same patch."
     is imod:Proportion of land:CoverPatch
     describes land:CoverPatch
+    has children
+        (ImperviousFraction
+            "Area sealed by artificial surfaces, including ground obscured by crowns, divided by patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (AnnualCropFraction
+            "Share of the enclosing cultivated patch occupied by annual crops."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (ArableParcelFraction
+            "Share of patch area occupied by arable parcels."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (PastureParcelFraction
+            "Share of patch area occupied by pasture parcels."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (PermanentCropParcelFraction
+            "Share of patch area occupied by permanent-crop parcels."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (LargestCultivationTypeFraction
+            "Largest of the area shares of the three cultivation types in the mosaic."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (NaturalPatchFraction
+            "Share of mosaic area in natural or seminatural patches, including water and rock."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (HouseAndHutFraction
+            "Share of mosaic area occupied by the footprints of houses and garden huts."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (TreeFraction
+            "Ground area beneath tree crowns divided by total patch area. Overlapping crowns are counted once."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (HerbFraction
+            "Projected herbaceous cover as a fraction of patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (NaturalHerbFraction
+            "Projected area of natural herbaceous plants divided by patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (NaturalShrubFraction
+            "Projected area of natural shrubs divided by patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (VegetationFraction
+            "Area with live vegetation divided by patch area, counting overlap once."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (RockFraction
+            "Patch area occupied by exposed rock or coarse rock fragments divided by patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (PerennialSnowIceFraction
+            "Share of the patch occupied by persistent snowfields or glacier ice at the seasonal minimum."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (ShrubFraction
+            "Projected area covered by shrub crowns as a fraction of patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (WaterFraction
+            "Water-covered area divided by patch area. Emergent plants may occupy the same projected locations."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (CroplandFraction
+            "Cultivated crop area divided by total patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (SnowIceFraction
+            "Share of patch area occupied by snow or ice during the specified observation interval."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (BarrenFraction
+            "Area occupied by nonvegetated mineral ground divided by total patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (PermanentWaterFraction
+            "Area occupied by persistent water bodies divided by total patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (WoodyFraction
+            "Union of the projected tree and shrub footprints divided by total patch area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (VineParcelFraction
+            "Share of patch area occupied by vineyard parcels, including inter-row space."
+            is imod:Proportion
+                of UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/3-03] imod:Area
+                of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (FruitParcelFraction
+            "Share of patch area occupied by fruit, berry or nut plantation parcels."
+            is imod:Proportion
+                of UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/3] imod:Area
+                of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (OliveParcelFraction
+            "Share of patch area occupied by olive cultivation parcels."
+            is imod:Proportion
+                of  UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/4-04-02] imod:Area of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        )
     metadata { "odo:unit": "1" };
 
 length MappedCorridorWidth
@@ -435,79 +580,11 @@ length MappedCorridorWidth
     describes land:CoverPatch
     metadata { "odo:unit": "m" };
 
-quantity VineParcelFraction
-    "Share of patch area occupied by vineyard parcels, including inter-row space."
-    is imod:Proportion 
-        of UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/3-03] imod:Area 
-        of land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity FruitParcelFraction
-    "Share of patch area occupied by fruit, berry or nut plantation parcels."
-    is imod:Proportion 
-        of UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/3] imod:Area 
-        of land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity OliveParcelFraction
-    "Share of patch area occupied by olive cultivation parcels."
-    is imod:Proportion 
-        of  UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/4-04-02] imod:Area of land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity AnnualCropFraction
-    "Share of the enclosing cultivated patch occupied by annual crops."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity ArableParcelFraction
-    "Share of patch area occupied by arable parcels."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity PastureParcelFraction
-    "Share of patch area occupied by pasture parcels."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity PermanentCropParcelFraction
-    "Share of patch area occupied by permanent-crop parcels."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity LargestCultivationTypeFraction
-    "Largest of the area shares of the three cultivation types in the mosaic."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
 area LargestComponentParcelArea
     "Area of the largest component parcel in the delineated mosaic."
     is imod:Area of land:CoverPatch
     describes land:CoverPatch
     metadata { "odo:unit": "m^2" };
-
-quantity NaturalPatchFraction
-    "Share of mosaic area in natural or seminatural patches, including water and rock."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity HouseAndHutFraction
-    "Share of mosaic area occupied by the footprints of houses and garden huts."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity TreeFraction
-    "Ground area beneath tree crowns divided by total patch area. Overlapping crowns are counted once."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
 
 quantity TreeStemDensity
     "Tree stems per unit of planted ground area."
@@ -521,34 +598,31 @@ length CanopyHeight
     describes land:CoverPatch
     metadata { "odo:unit": "m" };
 
-quantity BroadleafCrownShare
-    "Broadleaved crown area as a share of the tree-covered area."
+abstract quantity TreeCrownShare
+    "The area of a specified crown group divided by the tree-covered area, not by total patch area."
     is imod:Proportion of land:CoverPatch
     describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity ConiferCrownShare
-    "Conifer crown area as a share of the tree-covered area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity HerbFraction
-    "Projected herbaceous cover as a fraction of patch area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity NaturalHerbFraction
-    "Projected area of natural herbaceous plants divided by patch area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity NaturalShrubFraction
-    "Projected area of natural shrubs divided by patch area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
+    has children
+        (BroadleafCrownShare
+            "Broadleaved crown area as a share of the tree-covered area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (ConiferCrownShare
+            "Conifer crown area as a share of the tree-covered area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (EvergreenCrownShare
+            "Evergreen crown area as a share of all tree-covered area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        ),
+        (DeciduousCrownShare
+            "Deciduous crown area as a share of all tree-covered area."
+            is imod:Proportion of land:CoverPatch
+            metadata { "odo:unit": "1" }
+        )
     metadata { "odo:unit": "1" };
 
 length HerbHeight
@@ -557,89 +631,17 @@ length HerbHeight
     describes land:CoverPatch
     metadata { "odo:unit": "m" };
 
-quantity VegetationFraction
-    "Area with live vegetation divided by patch area, counting overlap once."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity RockFraction
-    "Patch area occupied by exposed rock or coarse rock fragments divided by patch area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
 duration TimeSinceFire
     "Elapsed time between the last relevant wildfire and the reference observation."
     is imod:Duration of land:CoverPatch
     describes land:CoverPatch
     metadata { "odo:unit": "s" };
 
-quantity PerennialSnowIceFraction
-    "Share of the patch occupied by persistent snowfields or glacier ice at the seasonal minimum."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity EvergreenCrownShare
-    "Evergreen crown area as a share of all tree-covered area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity DeciduousCrownShare
-    "Deciduous crown area as a share of all tree-covered area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity ShrubFraction
-    "Projected area covered by shrub crowns as a fraction of patch area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
 length ShrubHeight
     "Characteristic shrub layer height above local ground."
     is imod:Length of land:CoverPatch
     describes land:CoverPatch
     metadata { "odo:unit": "m" };
-
-quantity WaterFraction
-    "Water-covered area divided by patch area. Emergent plants may occupy the same projected locations."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity CroplandFraction
-    "Cultivated crop area divided by total patch area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity SnowIceFraction
-    "Share of patch area occupied by snow or ice during the specified observation interval."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity BarrenFraction
-    "Area occupied by nonvegetated mineral ground divided by total patch area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity PermanentWaterFraction
-    "Area occupied by persistent water bodies divided by total patch area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
-
-quantity WoodyFraction
-    "Union of the projected tree and shrub footprints divided by total patch area."
-    is imod:Proportion of land:CoverPatch
-    describes land:CoverPatch
-    metadata { "odo:unit": "1" };
 
 duration TimeToHarvestability
     "Elapsed time from planting to the first point at which the planted crop can be harvested."
