@@ -439,13 +439,15 @@ quantity VineParcelFraction
     "Share of patch area occupied by vineyard parcels, including inter-row space."
     is imod:Proportion 
         of UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/3-03] imod:Area 
-        of land:CoverPatch;
+        of land:CoverPatch
+    metadata { "odo:unit": "1" };
 
 quantity FruitParcelFraction
     "Share of patch area occupied by fruit, berry or nut plantation parcels."
     is imod:Proportion 
         of UN.ICC:[https://stats.fao.org/classifications/ICC/v1.1/3] imod:Area 
-        of land:CoverPatch;
+        of land:CoverPatch
+    metadata { "odo:unit": "1" };
 
 quantity OliveParcelFraction
     "Share of patch area occupied by olive cultivation parcels."
@@ -664,7 +666,8 @@ identity LandCover
         urn: "klab.authority.land",
         repository: "https://github.com/integratedmodelling/klab.configuration.v1",
         credentialSet: "GITHUB.KLAB.MODELERS",
-        mode: "ENTRY_ONLY",
+        mode: "RULES",
+        coverageComparison: "COMPLETE",
         domain: "LULC",
         catalogs: (
             "corine_2018_rules_v1",
