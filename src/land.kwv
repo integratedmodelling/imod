@@ -16,11 +16,8 @@ ontology land
     using imod, society, earth, life, agriculture
     in domain imod:Land;
 
-
 thing CoverPatch "The one spatial footprint on which the cover rule is tested."
     is earth:Location;
-
-// identity CoverType "Root for the prototype LAND binding.";
 
 // Configuration arguments and ordering
 abstract configuration HorizontalArrangement
@@ -30,39 +27,48 @@ abstract configuration HorizontalArrangement
             "Each argument occurs somewhere on the classified footprint. Multiple materials can overlap in projection. Argument positions are stable and carry no ranking."
             has children
             (ContinuousCoverage
-                "One material forms a connected cover matrix at the mapping grain. Minor holes are admissible. Density is measured separately."
+                "One material forms a connected cover matrix at the mapping grain. 
+                 Minor holes are admissible. Density is measured separately."
                 metadata { "land:unaryArgumentContract": "urn:land:arguments:areal-material:1" }
             ),
             (DiscontinuousCoverage
-                "One material occurs in separated patches with intervening ground of another cover. Spacing and density are unspecified."
+                "One material occurs in separated patches with intervening ground of another cover. 
+                 Spacing and density are unspecified."
                 metadata { "land:unaryArgumentContract": "urn:land:arguments:areal-material:1" }
             )
             metadata { "land:unaryArgumentContract": "urn:land:arguments:areal-material:1" }
         ),
         DominantCover
-    "The argument is the diagnostic, prevailing cover or upper life-form stratum. For trees the understory may occupy more area. No universal majority threshold is implied.",
+            "The argument is the diagnostic, prevailing cover or upper life-form stratum. For 
+             trees the understory may occupy more area. No universal majority threshold is implied.",
         LinearNetwork
-    "A connected network of elongated transport corridors with their associated margins.",
+            "A connected network of elongated transport corridors with their associated margins.",
         (LinearChannel
-            "A channel conveys the water argument along its axis. The channel can be engineered or natural."
+            "A channel conveys the water argument along its axis. The channel can be engineered or 
+             natural."
             has children
                 (TidalChannel
-                    "A channel that conveys its water argument and whose flow or stage responds to the tide."
+                    "A channel that conveys its water argument and whose flow or stage responds 
+                     to the tide."
                     metadata { "land:unaryArgumentContract": "urn:land:arguments:channel-water:1" }
                 )
             metadata { "land:unaryArgumentContract": "urn:land:arguments:channel-water:1" }
         ),
         (ManagedParcels
-            "The argument is the land or crop under management within cultivated parcels, including a temporary fallow phase."
+            "The argument is the land or crop under management within cultivated parcels, including 
+             a temporary fallow phase."
             has children
             PlantedStand
-            "The argument is the deliberately planted perennial component. Inter-row ground remains part of its parcel. Uniform spacing is optional."
+                "The argument is the deliberately planted perennial component. Inter-row ground 
+                 remains part of its parcel. Uniform spacing is optional."
         ),
         WithinParcelMixture
-    // TODO revise - many of these must become ArealCoverage children
-    "All listed agricultural uses occur on the same parcel, side by side or along its boundaries.",
+            // TODO revise - many of these must become ArealCoverage children
+            "All listed agricultural uses occur on the same parcel, side by side or along its 
+            boundaries.",
         ParcelMosaic
-    "Multiple neighbouring parcels or small patches form a mosaic. Arguments identify kinds of components. In the unary form the criteria specify the mixture within that kind.",
+            "Multiple neighbouring parcels or small patches form a mosaic. Arguments identify 
+             kinds of components. In the unary form the criteria specify the mixture within that kind.",
         ExcavatedCoverage
     "The argument is material cut or removed to form a surface working. Flooding can obscure the excavated face.",
         DepositedCoverage
@@ -400,8 +406,10 @@ abstract attribute TidalPosition
     "The patch is located relative to local tidal reference levels."
     applies to land:CoverPatch
     has children
-        IntertidalFlat "A relatively level unvegetated shore surface lies between local low and high water marks.",
-        SeawardOfLowWater "The site is seaward of the local low-water limit.";
+        IntertidalFlat 
+            "A relatively level unvegetated shore surface lies between local low and high water marks.",
+        SeawardOfLowWater 
+            "The site is seaward of the local low-water limit.";
 
 abstract attribute InundationSusceptibility
     "The potential for water to inundate the patch, without claiming that inundation has been observed."
@@ -414,16 +422,21 @@ abstract attribute SurfaceWaterRegime
     "The characteristic occurrence of surface inundation or standing water over the reference period."
     applies to land:CoverPatch
     has children
-        RegularlyFlooded "The ground floods recurrently across its normal hydrological cycle.",
-        WaterPresentMostOfYear "Standing surface water is characteristic through most of a typical year.",
-        PermanentlyInundated "Inundation persists through the annual cycle.";
+        RegularlyFlooded 
+            "The ground floods recurrently across its normal hydrological cycle.",
+        WaterPresentMostOfYear 
+            "Standing surface water is characteristic through most of a typical year.",
+        PermanentlyInundated 
+            "Inundation persists through the annual cycle.";
 
 attribute Waterlogged
-    "The soil remains substantially saturated across the annual cycle. Surface inundation is a separate finding."
+    "The soil remains substantially saturated across the annual cycle. Surface inundation is 
+    a separate finding."
     applies to land:CoverPatch;
 
 abstract attribute DiagnosticBioticCover
-    "A biotic component is characteristic of the patch's cover. Its importance does not assert a fractional threshold."
+    "A biotic component is characteristic of the patch's cover. Its importance does not assert 
+    a fractional threshold."
     applies to land:CoverPatch
     has children
         MossCover "Moss forms a diagnostic part of the surface cover.",
