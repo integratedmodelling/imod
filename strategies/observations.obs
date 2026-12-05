@@ -8,7 +8,7 @@ strategies observations
 strategy 0 named substantial.direct
   for pattern {
     node { 
-      kind = one_of(subject, agent, relationship);
+      kind = one_of(subject, agent, relationship, event);
       collective = false; 
       abstract = false; 
     }

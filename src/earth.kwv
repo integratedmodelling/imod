@@ -41,10 +41,14 @@ identity Earth
  * three-dimensional scope. The term 2.5D describes a geometry/model representation
  * artifice, not a worldview identity, realm or subject. Observational containment
  * does not by itself establish spatial enclosure, coverage or mereology.
+ * 
+ * Observational self-containment enables using as observational context for arbitrary
+ * other Region derivatives.
  */
 thing Region
     "A geographically delimited area used as a conventional support for two-dimensional analysis on Earth, on land or at sea."
-    is imod:Areal earth:Location;
+    is imod:Areal earth:Location
+    contains earth:Region;
 
 thing Site
     "An Earth location represented as a point."

@@ -59,6 +59,7 @@ abstract configuration HorizontalArrangement
             "The argument is the deliberately planted perennial component. Inter-row ground remains part of its parcel. Uniform spacing is optional."
         ),
         WithinParcelMixture
+    // TODO revise - many of these must become ArealCoverage children
     "All listed agricultural uses occur on the same parcel, side by side or along its boundaries.",
         ParcelMosaic
     "Multiple neighbouring parcels or small patches form a mosaic. Arguments identify kinds of components. In the unary form the criteria specify the mixture within that kind.",
