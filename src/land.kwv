@@ -254,6 +254,7 @@ abstract deniable attribute Destination
     "A use served by a managed patch during the reference period."
     applies to land:CoverPatch
     has children
+        // TODO make the built-up destinations inherit ImperviousSurface
         (ServiceUse
             "A managed site serves commercial, institutional or other service activities."
             has children
@@ -282,6 +283,7 @@ abstract deniable attribute Destination
         ),
         (AgriculturalUse
             "The site serves agricultural production, either directly or in support."
+            // TODO must inherit Vegetation, maybe PlantedStand
             has children
                 (ArableCultivation
                     "The site is managed for arable production."
