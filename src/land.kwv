@@ -22,6 +22,7 @@ thing CoverPatch "The one spatial footprint on which the cover rule is tested."
 // Configuration arguments and ordering
 abstract configuration HorizontalArrangement
     "Locates surface components in plan view on one ground footprint."
+    is physical:HorizontalArrangement
     has children
         (ArealCoverage
             "Each argument occurs somewhere on the classified footprint. Multiple materials can overlap in projection. Argument positions are stable and carry no ranking."
@@ -80,9 +81,11 @@ abstract configuration HorizontalArrangement
 
 abstract configuration VerticalArrangement
     "Orders components by their position above the same footprint."
+    is physical:VerticalArrangement
     has children
         OverstoreyAbove
-    "The first argument forms an upper layer over the second on the same land. Their projected areas can overlap.";
+        "The first argument forms an upper layer over the second on the same land. Their projected
+         areas can overlap.";
 
 abstract configuration TemporalArrangement
     "Relates cover states through time on one footprint."
@@ -256,26 +259,34 @@ identity SurfaceComponent
  * establishment describe how it is operated or came about. Setting and water
  * regime describe where it lies and how it behaves. These findings can coexist
  * on one patch and need not be exhaustive or mutually exclusive.
+ *
+ * Destinations may imply specific coverage types. These are crucial to mediation.
  */
 abstract deniable attribute Destination
     "A use served by a managed patch during the reference period."
     applies to land:CoverPatch
     has children
-        // TODO make the built-up destinations inherit ImperviousSurface
+        // TODO make the built-up destinations imply ImperviousSurface
         (ServiceUse
             "A managed site serves commercial, institutional or other service activities."
+            implies land:ImperviousSurface
             has children
                 CommercialUse
                     "Trade or commercial services are a primary use.",
                 PublicServiceUse
                     "Public institutions or service facilities occupy the site."
         ),
-        ResidentialFabric
-            "Settlement occupied chiefly by dwellings, with services and their associated grounds.",
-        IndustrialUse
-            "Industrial production, processing or storage is a primary use.",
+        (ResidentialFabric
+            "Settlement occupied chiefly by dwellings, with services and their associated grounds."
+            implies land:ImperviousSurface
+        ),
+        (IndustrialUse
+            "Industrial production, processing or storage is a primary use."
+            implies land:ImperviousSurface
+        ),
         (Transportation
             "The site serves movement of people or goods."
+            implies land:ImperviousSurface
             has children
                 RoadTransport "The site serves road traffic.",
                 RailTransport "The site serves rail traffic.",
@@ -324,6 +335,7 @@ deniable attribute GreenhouseCultivation
     is land:PatchManagementPractice
     applies to land:CoverPatch;
 
+@fixme("these are destinations, too")
 abstract attribute FacilityOrWorkingCharacter
     "The patch shows a diagnostic facility, managed layout or surface working. It need not be operating now."
     applies to land:CoverPatch
