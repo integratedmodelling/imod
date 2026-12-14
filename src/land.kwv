@@ -17,7 +17,7 @@ ontology land
     in domain imod:Land;
 
 thing CoverPatch "The one spatial footprint on which the cover rule is tested."
-    is earth:Location;
+    is earth:Region;
 
 // Configuration arguments and ordering
 abstract configuration HorizontalArrangement
