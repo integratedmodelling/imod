@@ -16,7 +16,7 @@ abstract identity TaxonomicIdentity
         urn: "klab.authority.taxa",
         repository: "https://github.com/integratedmodelling/klab.configuration.v1",
         credentialSet: "GITHUB.KLAB.MODELERS",
-        datasetKey: 317037
+        datasetKey: "latest"
 		codelists: {
         	species: "taxonomy.species",
         	genera:  "taxonomy.genera"
